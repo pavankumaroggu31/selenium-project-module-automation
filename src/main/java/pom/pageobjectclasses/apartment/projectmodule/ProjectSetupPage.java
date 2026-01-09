@@ -233,7 +233,7 @@ public class ProjectSetupPage {
             Thread.sleep(500);
 
             enterApprovalNumber(data.getReraNumber(), reraNoField);
-            // selectDateInCalendar(reraStartDateField, data.getReraStartDate());
+             selectDateInCalendar(reraStartDateField, data.getReraStartDate());
             // selectDateInCalendar(reraEndDateField, data.getReraEndDate());
 
             System.out.println("✅ Completed both Planning and RERA approvals successfully.");

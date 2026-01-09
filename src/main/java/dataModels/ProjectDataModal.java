@@ -155,7 +155,7 @@ public class ProjectDataModal {
     
     // Schedule Setters 
     public void setAddSchedule_Apartment_or_Plot(AddScheduleDetails addScheduleApartmentOrPlot) { this.addScheduleApartmentOrPlot = addScheduleApartmentOrPlot; }
-    public void setScheduleOperation_Apartment_or_Plot(ScheduleOperations scheduleOperationApartmentOrPlot) { this.scheduleOperationApartmentOrPlot = scheduleOperationApartmentOrPlot; }
+//    public void setScheduleOperation_Apartment_or_Plot(ScheduleOperations scheduleOperationApartmentOrPlot) { this.scheduleOperationApartmentOrPlot = scheduleOperationApartmentOrPlot; }
     public void setPlotAddSchedule_Villa(AddScheduleDetails plotAddScheduleVilla) { this.plotAddScheduleVilla = plotAddScheduleVilla; }
     public void setPlotScheduleOperation_Villa(ScheduleOperations plotScheduleOperationVilla) { this.plotScheduleOperationVilla = plotScheduleOperationVilla; }
     public void setConstructionAddSchedule_Villa(AddScheduleDetails constructionAddScheduleVilla) { this.constructionAddScheduleVilla = constructionAddScheduleVilla; }
@@ -194,7 +194,7 @@ public class ProjectDataModal {
         public int getPageNumber() { return pageNumber; }
         
         // Setters
-        public void setProjectName(String projectName) { this.projectName = projectName; }
+		public void setProjectName(String projectName) { this.projectName = projectName; }
         public void setProjectType(String projectType) { this.projectType = projectType; }
         public void setPageNumber(int pageNumber) { this.pageNumber = pageNumber; }
     }

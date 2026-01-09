@@ -31,7 +31,7 @@ public class PaymentSchedule {
     private final By ADD_SCHEDULE_ITEM_BUTTON = By.xpath("//button[normalize-space(text())='Add Schedule']");
     
     // Modal Elements (Used for both Edit and Add operations)
-    private final By SCHEDULE_STAGE_NAME_FIELD = By.xpath("//input[@placeholder='Enter Payment Stage']"); // Text Input: Payment Stage
+    private final By SCHEDULE_STAGE_NAME_FIELD = By.xpath("//button[.//span[normalize-space()='Select Payment Stage']]"); // Text Input: Payment Stage
     private final By STAGE_TYPE_DROPDOWN = By.xpath("//button[@role='combobox' and .//span[normalize-space(text())='Select Cost Type']]");
     private final By PERCENTAGE_FIELD = By.xpath("//input[@placeholder='Enter Amount/Percentage']"); // Text Input: Amount/Percentage
      
