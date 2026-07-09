@@ -1,858 +1,375 @@
+# Playwright Framework Enhancement - Phase 2 (Framework Architecture Only)
+
+For example, I am providing the folder structure and initial setup below. Based on our existing Task Flow source code and Playwright framework, please generate the code accordingly without changing the current architecture.
+
+## Instruction
+
+Extend my existing Playwright + TypeScript automation framework.
+
+IMPORTANT:
+
+- Do NOT recreate the framework.
+- Do NOT modify or break the existing Login automation.
+- Do NOT change any working code unless absolutely necessary.
+- Continue building on top of the existing framework.
+- Preserve the existing folder structure wherever possible.
+- Follow enterprise-level Playwright automation framework standards.
+- The framework should be modular, reusable, scalable, maintainable, production-ready, and easy for future enhancements.
+
+------------------------------------------------------------
+
+## Existing Status
+
+The following modules are already completed and working successfully.
+
+✓ Playwright Installation
+✓ TypeScript Configuration
+✓ Page Object Model
+✓ BasePage
+✓ Login Page
+✓ Dashboard Page
+✓ Login Automation
+✓ Basic Utilities
+✓ Login Test
+
+Everything works successfully.
+
+Continue only from this point.
+
+------------------------------------------------------------
+
+## Framework Design Principles
+
+Follow all of these throughout the framework.
+
+• Page Object Model (POM)
+• SOLID Principles
+• DRY (Don't Repeat Yourself)
+• KISS (Keep It Simple)
+• Reusable Components
+• Single Responsibility Principle
+• Explicit Waits
+• No Hardcoded Waits
+• Clean Code
+• Enterprise Coding Standards
+• TypeScript Best Practices
+• CI/CD Ready
+• Logging Ready
+• Allure Ready
+• Scalable Architecture
+
+------------------------------------------------------------
+
+## Folder Structure
+
+Create and organize the framework using the following structure.
+
+Taskflow-Playwright-Automation
+
+├── config
+│   ├── environments.ts
+│   ├── urls.ts
+│   ├── users.ts
+│   ├── constants.ts
+│   ├── messages.ts
+│   └── projectConfig.ts
+│
+├── data
+│   ├── login
+│   │   └── login.json
+│   ├── admin
+│   │   ├── createUser.json
+│   │   ├── editUser.json
+│   │   └── teams.json
+│   ├── projects
+│   │   └── project.json
+│   ├── dashboard
+│   │   └── dashboard.json
+│   ├── tasks
+│   │   └── task.json
+│   └── common
+│       └── commonData.json
+│
+├── pages
+│   ├── BasePage.ts
+│   ├── LoginPage.ts
+│   ├── DashboardPage.ts
+│   ├── AdminPage.ts
+│   ├── ProjectPage.ts
+│   └── TaskPage.ts
+│
+├── tests
+│   ├── login
+│   ├── admin
+│   ├── projects
+│   ├── dashboard
+│   └── tasks
+│
+├── utils
+│   ├── AssertionUtils.ts
+│   ├── BrowserUtils.ts
+│   ├── DateUtils.ts
+│   ├── DropdownUtils.ts
+│   ├── FileUtils.ts
+│   ├── JsonReader.ts
+│   ├── Logger.ts
+│   ├── RandomUtils.ts
+│   ├── ScreenshotUtils.ts
+│   ├── ToastUtils.ts
+│   └── WaitUtils.ts
+│
+├── reports
+│   ├── allure-results
+│   └── allure-report
+│
+├── scripts
+│   ├── open-allure.sh
+│   └── clean.sh
+│
+├── .env.dev
+├── .env.qa
+├── .env.preprod
+└── .env.prod
+
+------------------------------------------------------------
+
+## Page Object Design
+
+Keep both Locators and Methods inside the same Page Object.
+
+Example:
+
+LoginPage contains:
+- Locators
+- Methods
+- Assertions related to Login Page
+
+Do NOT create separate locator files.
+
+------------------------------------------------------------
+
+## Environment Management
+
+Support multiple environments.
+
+- Development
+- QA
+- PreProd
+- Production
+
+Store separately:
+- BASE_URL
+- Credentials
+- Organization Name
+- Environment Specific Data
+
+Never hardcode URLs anywhere.
+
+------------------------------------------------------------
+
+## User Management
+
+Create reusable user configuration.
+
+Support:
+- Super Admin
+- Admin
+- Member
+- Future Roles
+
+Store credentials centrally.
+
+Tests should use:
+- users.superAdmin
+- users.admin
+- users.member
+
+instead of hardcoded credentials.
+
+------------------------------------------------------------
+
+## JSON Test Data Management
+
+Store every test input inside JSON files.
+
+Examples:
+- Login
+- Admin
+- Projects
+- Dashboard
+- Tasks
+- Common Data
+
+Never hardcode test data.
+
+Create reusable JsonReader utility.
+
+------------------------------------------------------------
+
+## Common Utilities
+
+Move every repeated code into reusable utility classes.
+
+Examples:
+- Click
+- Double Click
+- Fill
+- Clear
+- Press Keys
+- Scroll
+- Wait
+- Hover
+- Dropdown Selection
+- Upload File
+- Download File
+- Take Screenshot
+- Random Email
+- Random Project Name
+- Random Phone Number
+- Current Date
+- Future Date
+- Verify URL
+- Verify Toast
+- Verify Element Visible
+- Verify Element Hidden
+- Verify Element Enabled
+- Verify Element Disabled
+- Verify Text
+
+No duplicate code should exist.
+
+------------------------------------------------------------
+
+## Assertions (Mandatory)
 
+Assertions are mandatory throughout the framework.
 
+Do NOT generate automation without assertions.
 
+Create reusable assertion methods.
 
+Support assertions for:
+- Page URL
+- Page Title
+- Element Visible
+- Element Hidden
+- Element Enabled
+- Element Disabled
+- Element Contains Text
+- Element Exact Text
+- Toast Message
+- Success Message
+- Error Message
+- Validation Message
+- Table Row Count
+- Dropdown Values
+- Checkbox State
+- Radio Button State
 
+Every Page Object should include meaningful verification methods.
 
+Every Test should validate expected behavior.
 
+------------------------------------------------------------
 
+## Reusable Components
 
+Some functionalities repeat across multiple modules.
 
-# What is this entire framework?
+These should exist only once.
 
-**In one sentence:**  
-It is a **robot** that opens a real browser, goes to TaskFlow website, clicks buttons like a human, and checks if things work — organized into folders so code is easy to find and reuse.
+Examples:
+- Sidebar Navigation
+- Quick View
+- Task Full Details
+- Search
+- Pagination
+- Toast Messages
+- Confirmation Dialog
+- Calendar
+- Dropdown
+- Modal
+- Common Buttons
+- Navigation
 
-**You write:** “Login should work.”  
-**Framework does:** Open Chrome → go to `/login` → type email → type password → click Sign in → check dashboard → pass or fail.
+Do not duplicate these methods.
 
----
+------------------------------------------------------------
 
-# OLD way vs NEW way — the whole picture
+## Logging
 
-## OLD (before refactor) — everything mixed together
+Framework should be logging ready.
 
-```
-tests/login.spec.ts
-    ↓ manually creates
-pages/LoginPage.ts  (selectors + actions + URL + messages ALL inside)
-    ↓ reads
-fixtures/testData.ts
-utils/constants.ts  (routes + timeouts + messages mixed)
-config/environment.ts
-```
+Every important action should log.
 
-**One test looked like this:**
+Examples:
+- Opening Browser
+- Navigating
+- Entering Text
+- Clicking Button
+- Selecting Dropdown
+- Assertion Passed
+- Assertion Failed
+- Screenshot Captured
+- Test Started
+- Test Finished
 
-```typescript
-import { test } from '@playwright/test';           // OLD: Playwright default test
-import { LoginPage } from '../pages/LoginPage';
-import { DashboardPage } from '../pages/DashboardPage';
-import { testData } from '../fixtures/testData';
+------------------------------------------------------------
 
-test('login', async ({ page }) => {
-  const loginPage = new LoginPage(page);           // OLD: YOU create every time
-  const dashboardPage = new DashboardPage(page);   // OLD: YOU create every time
-  
-  await loginPage.navigate();
-  await loginPage.login(testData.validUser.email, testData.validUser.password);
-  await dashboardPage.verifySuccessfulLogin();
-});
-```
+## Reporting
 
-**Inside OLD LoginPage — selectors lived IN the page:**
+Configure Allure.
 
-```typescript
-// OLD LoginPage constructor — selectors inside page class
-this.emailInput = page.getByRole('textbox', { name: 'Email or Phone' });
-this.passwordInput = page.getByRole('textbox', { name: 'Password' });
-// If button text changes → edit LoginPage.ts
-// If sidebar needed elsewhere → copy-paste same selector code
-```
+Requirements:
+- Screenshot on Failure
+- Trace on Failure
+- Environment Information
+- Automatically Generate Report
+- Automatically Open Allure Report in Browser after execution
 
----
+------------------------------------------------------------
 
-## NEW (current) — each job in its own folder
+## Coding Standards
 
-```
-tests/auth/login.spec.ts
-    ↓ imports test from
-fixtures/index.ts → pages.fixture.ts
-    ↓ auto-gives you loginPage, dashboardPage (no new LoginPage())
-    ↓ loginPage uses
-pages/LoginPage.ts
-    ↓ uses locators + config + utils
-locators/auth/login.locators.ts
-config/routes.ts, config/timeouts.ts
-    ↓ data from
-fixtures/test-data/load-test-data.ts ← json + .env
-types/test-user.types.ts
-```
+Tests should remain very small.
 
-**Same test NEW way:**
+Business logic belongs only inside Page Objects.
 
-```typescript
-import { test } from '../../fixtures';             // NEW: our extended test
-import { testUsers } from '../../fixtures/test-data/users.data';
+Tests should only call reusable methods.
 
-test('login', async ({ loginPage, dashboardPage }) => {  // NEW: Playwright gives these
-  await loginPage.navigate();
-  await loginPage.login(testUsers.validUser.email, testUsers.validUser.password);
-  await dashboardPage.verifySuccessfulLogin();
-});
-```
+Example:
 
-**Selectors moved OUT of LoginPage:**
+loginPage.login(user)
 
-```typescript
-// NEW: locators/auth/login.locators.ts — only addresses
-emailInput: (page) => page.getByRole('textbox', { name: 'Email or Phone' })
+dashboardPage.openProject()
 
-// NEW: pages/LoginPage.ts — only actions
-const input = L.emailInput(this.page);
-await input.fill(email);
-```
+adminPage.createMember(user)
 
----
+projectPage.createProject(project)
 
-# What happens when you run `npm run test:login`?
+No business logic inside Test files.
 
-Step-by-step journey through the **entire framework**:
+------------------------------------------------------------
 
-```
-STEP 1: You run command
-        npm run test:login
+## Output Requirements
 
-STEP 2: playwright.config.ts loads
-        - Reads .env (BASE_URL, password)
-        - Sets browser = Chrome, timeout = 60s
-        - Says "look for tests in tests/ folder"
+Before generating code:
 
-STEP 3: Finds tests/auth/login.spec.ts
+1. Analyze my existing framework.
+2. Reuse every existing class wherever possible.
+3. Reuse BasePage.
+4. Reuse existing utilities.
+5. Generate only the missing files.
+6. Do NOT replace any working Login code.
+7. Explain every new folder.
+8. Explain every new file.
+9. Explain why each utility is needed.
+10. Explain why each configuration file is needed.
+11. If any existing file should be refactored, explain the reason first before modifying it.
+12. Follow enterprise Playwright framework standards used by experienced Automation Architects.
 
-STEP 4: Playwright opens browser → creates { page }
+Generate only the framework architecture and folder structure in this phase.
 
-STEP 5: fixtures/pages.fixture.ts runs BEFORE test
-        - Creates loginPage = new LoginPage(page)
-        - Creates dashboardPage = new DashboardPage(page)
+Do NOT generate Admin, Project, Dashboard, or Task automation yet.
 
-STEP 6: Your test runs
-        loginPage.navigate()  → goes to website
-        loginPage.login()     → types email/password
-        dashboardPage.verifySuccessfulLogin() → checks success
-
-STEP 7: Pass or Fail → HTML report + Allure report
-```
-
----
-
-# Layer-by-layer: OLD vs NEW + line-by-line
-
----
-
-## LAYER 0: Entry point — `playwright.config.ts`
-
-**What it is:** Boss file. Tells Playwright HOW to run all tests.
-
-| Line | Code | Meaning |
-|------|------|---------|
-| 1 | `import { defineConfig, devices }` | Load Playwright settings tools |
-| 6 | `dotenv.config(... '.env')` | Load your secrets (password) from `.env` file |
-| 16 | `testDir: './tests'` | All tests live in `tests/` folder |
-| 17 | `timeout: 60_000` | Each test max 60 seconds |
-| 27 | `baseURL: process.env.BASE_URL` | When test says `goto('/login')`, Playwright adds this URL |
-| 28 | `headless: HEADED !== '1'` | Hidden browser unless you set HEADED=1 |
-| 38-57 | `projects: [...]` | **NEW:** 3 run modes (see below) |
-
-**OLD vs NEW — projects:**
-
-| OLD | NEW |
-|-----|-----|
-| Only `chromium` project | `setup` + `chromium` + `chromium-authenticated` |
-| Every test logs in fresh | `setup` saves login once to `.auth/user.json` |
-| No saved session | Future `*.authenticated.spec.ts` skip login screen |
-
-**Projects explained simply:**
-
-| Project | Runs which files | Purpose |
-|---------|------------------|---------|
-| `setup` | `tests/setup/auth.setup.ts` | Login once, save cookies |
-| `chromium` | All tests EXCEPT setup | Normal tests (login test runs here) |
-| `chromium-authenticated` | `*.authenticated.spec.ts` | Start already logged in |
-
----
-
-## LAYER 1: Test file — `tests/auth/login.spec.ts`
-
-**What it is:** The story you want to test. Short. No technical details.
-
-### Line-by-line:
-
-| Line | Code | OLD vs NEW |
-|------|------|------------|
-| 1 | `import { test } from '../../fixtures'` | **OLD:** `from '@playwright/test'`<br>**NEW:** from our fixtures (gets loginPage free) |
-| 2 | `import { testUsers } from '...users.data'` | **OLD:** `testData` from `fixtures/testData.ts`<br>**NEW:** same idea, from JSON + .env |
-| 3-4 | `logStep`, `captureScreenshot` | **OLD:** from `utils/helper.ts`<br>**NEW:** split into `logger.ts` + `screenshot.ts` |
-| 6 | `test.describe('TaskFlow Login')` | Group of related tests |
-| 7-11 | `async ({ page, loginPage, dashboardPage })` | **OLD:** only `{ page }`, you create pages yourself<br>**NEW:** Playwright injects `loginPage`, `dashboardPage` |
-| 14 | `loginPage.navigate()` | Call page object method |
-| 18 | `loginPage.login(email, password)` | Data from `testUsers.validUser` |
-| 21 | `dashboardPage.verifySuccessfulLogin()` | Check dashboard |
-| 22-25 | `catch → captureScreenshot` | If fail, save PNG for debugging |
-
-**Connection table:**
-
-| Connects FROM | Connects TO | Why |
-|---------------|-------------|-----|
-| `login.spec.ts` | `fixtures/` | Gets `test`, `loginPage`, `dashboardPage` |
-| `login.spec.ts` | `test-data/users.data` | Gets email + password |
-| `login.spec.ts` | `utils/screenshot` | Save image on failure |
-
----
-
-## LAYER 2: Fixtures — the “kitchen assistant”
-
-### What is a fixture? (simple)
-
-Playwright **before your test** prepares things and **hands them to you**.
-
-**OLD:** You cook. You also fetch every tool yourself.  
-**NEW:** Assistant puts `loginPage`, `dashboardPage` on the table. You just cook.
-
----
-
-### File: `fixtures/index.ts` (the front door)
-
-```typescript
-export { test, expect } from './pages.fixture';
-export { authenticatedTest, testUsers, ... } from './auth.fixture';
-```
-
-| Line | Meaning |
-|------|---------|
-| Line 1 | When test writes `import { test } from '../../fixtures'`, it gets OUR test (with page objects) |
-| Line 3 | Also exports saved-login test + user data |
-
-**Why one import?** Tests don't need to know about 5 fixture files. One door.
-
----
-
-### File: `fixtures/pages.fixture.ts` (creates page objects)
-
-```typescript
-import { test as base } from '@playwright/test';  // Playwright's original test
-```
-
-| Line | Code | Meaning |
-|------|------|---------|
-| 1 | `test as base` | Rename Playwright's test to `base` — we will extend it |
-| 9-16 | `PageFixtures` type | TypeScript list: test CAN ask for these names |
-| 18 | `base.extend<PageFixtures>({` | **KEY LINE:** Add new things to every test |
-| 19-20 | `loginPage: async ({ page }, use) => { await use(new LoginPage(page)); }` | **How it works:**<br>1. Playwright gives `page` (browser tab)<br>2. We create `LoginPage(page)`<br>3. `use(...)` hands it to your test<br>4. Test receives `loginPage` in `{ loginPage }` |
-| 22-36 | Same for dashboard, projects, admin... | **NEW only** — ready for future tests |
-| 39 | `export { expect }` | Assertions also exported from here |
-
-**OLD vs NEW — creating LoginPage:**
-
-| OLD (in every test) | NEW (in fixture, once) |
-|---------------------|------------------------|
-| `const loginPage = new LoginPage(page);` | Fixture does this automatically |
-| Repeat in 50 tests | Written once in `pages.fixture.ts` |
-| Easy to forget | Impossible to forget |
-
-**Visual:**
-
-```
-Playwright starts test
-       │
-       ├── creates page (browser tab)
-       │
-       ├── fixtures/pages.fixture.ts runs:
-       │       loginPage = new LoginPage(page)
-       │       dashboardPage = new DashboardPage(page)
-       │
-       └── calls YOUR test with { page, loginPage, dashboardPage }
-```
-
----
-
-### File: `fixtures/auth.fixture.ts` (saved login — for future tests)
-
-```typescript
-const authFile = path.resolve(__dirname, '../.auth/user.json');
-```
-
-| Line | Code | Meaning |
-|------|------|---------|
-| 6 | `authFile = '.auth/user.json'` | File path where cookies/session will be saved |
-| 8-10 | `authenticatedTest = base.extend({ storageState: authFile })` | **NEW:** Special test that starts ALREADY logged in |
-| 14-17 | `setupDefaultAuth(page)` | Function: login + save cookies to file |
-
-**Connection table:**
-
-| Connects FROM | Connects TO | Why |
-|---------------|-------------|-----|
-| `auth.fixture.ts` | `actions/auth.actions.ts` | Uses `loginAs()` to login |
-| `auth.fixture.ts` | `test-data/users.data` | Needs email/password |
-| `tests/setup/auth.setup.ts` | `auth.fixture.ts` | Calls `setupDefaultAuth()` |
-
-**OLD vs NEW — login every test:**
-
-| OLD | NEW (when you use authenticated tests) |
-|-----|----------------------------------------|
-| Test 1: login (10 sec) | Setup runs once: login (10 sec) |
-| Test 2: login again (10 sec) | Test 2: open browser already logged in (1 sec) |
-| Test 3: login again (10 sec) | Test 3: already logged in (1 sec) |
-| 50 tests = 50 logins | 50 tests = 1 login + 49 reuse |
-
----
-
-### File: `tests/setup/auth.setup.ts`
-
-```typescript
-setup('authenticate default user', async ({ page }) => {
-  await setupDefaultAuth(page);
-});
-```
-
-| Line | Meaning |
-|------|---------|
-| 1 | Uses Playwright's default `test` (not our extended one) — setup is simple |
-| 4-6 | Open browser → login → save `.auth/user.json` |
-
-**When to run:** `npm run test:setup` — before authenticated test suites.
-
----
-
-## LAYER 3: Pages — one class per screen
-
-### File: `pages/BasePage.ts` (parent of all pages)
-
-```typescript
-export class BasePage {
-  readonly page: Page;
-  readonly sidebar: SidebarComponent;
-  readonly toast: ToastComponent;
-
-  constructor(page: Page) {
-    this.page = page;
-    this.sidebar = new SidebarComponent(page);
-    this.toast = new ToastComponent(page);
-  }
-
-  async goto(path: string): Promise<void> {
-    await this.page.goto(path, { waitUntil: 'domcontentloaded' });
-  }
-}
-```
-
-| Line | OLD vs NEW |
-|------|------------|
-| 1-8 | **OLD BasePage:** only had `page` and `goto()`<br>**NEW BasePage:** also has `sidebar` and `toast` built-in |
-| 12-13 | **NEW:** Every page (Login, Dashboard, Projects) automatically gets sidebar + toast |
-| 16-18 | Shared `goto()` — all pages use this to open URLs |
-
-**Why this matters:**
-
-```
-DashboardPage extends BasePage
-    → dashboardPage.sidebar.goToProjects()   // works!
-LoginPage extends BasePage
-    → loginPage.sidebar exists too (even on login page, object exists)
-```
-
----
-
-### File: `pages/LoginPage.ts` — line by line
-
-| Line | Code | OLD vs NEW |
-|------|------|------------|
-| 2 | `import { ROUTES } from '../config/routes'` | **OLD:** `ROUTES` from `utils/constants.ts`<br>**NEW:** separate `config/routes.ts` |
-| 3 | `import { TIMEOUTS }` | **OLD:** same file as routes<br>**NEW:** `config/timeouts.ts` |
-| 4 | `import { loginLocators as L }` | **OLD:** selectors inside constructor<br>**NEW:** separate locators file |
-| 8 | `extends BasePage` | Gets `goto`, `sidebar`, `toast` free |
-| 13-17 | `navigate()` | Log step → goto `/login` → check heading visible |
-| 15 | `this.goto(ROUTES.login)` | Uses config, not hardcoded `'/login'` |
-| 16 | `L.welcomeHeading(this.page)` | **NEW:** locator function called with page |
-| 27-33 | `enterEmail()` | Get locator → click → clear → type slowly |
-| 49-59 | `login()` | enterEmail + enterPassword + clickLogin + wait for dashboard |
-| 54 | `TIMEOUTS.long` (30s) | **OLD:** hardcoded `30_000`<br>**NEW:** named constant |
-| 56-57 | Error handling | If login fails, read alert message and throw clear error |
-
-**OLD LoginPage constructor (what we removed):**
-
-```typescript
-// OLD — inside LoginPage.ts
-this.emailInput = page.getByRole('textbox', { name: 'Email or Phone' });
-this.welcomeHeading = page.getByRole('heading', { name: MESSAGES.welcomeBack });
-```
-
-**NEW — split:**
-
-```typescript
-// locators/auth/login.locators.ts — ONLY find elements
-emailInput: (page) => page.getByRole('textbox', { name: 'Email or Phone' })
-
-// pages/LoginPage.ts — ONLY do actions
-const input = L.emailInput(this.page);
-await input.fill(email);
-```
-
----
-
-### File: `pages/DashboardPage.ts`
-
-| Line | Meaning |
-|------|---------|
-| 11-16 | `verifySuccessfulLogin()` |
-| 13 | URL must contain `/dashboard` |
-| 14 | Login heading "Welcome back" must be HIDDEN (we left login page) |
-| 15 | `this.sidebar.verifyVisible()` | **NEW:** uses Component, not raw locator in page |
-
-**OLD vs NEW for dashboard check:**
-
-| OLD | NEW |
-|-----|-----|
-| `page.getByRole('navigation').or(page.locator('aside'))` directly in DashboardPage | `this.sidebar.verifyVisible()` in SidebarComponent |
-| Same sidebar check copied in every page | Written once in component |
-
----
-
-## LAYER 4: Locators — addresses only
-
-### File: `locators/auth/login.locators.ts`
-
-```typescript
-export const loginLocators = {
-  welcomeHeading: (page: Page) =>
-    page.getByRole('heading', { name: MESSAGES.welcomeBack }),
-  emailInput: (page: Page) =>
-    page.getByRole('textbox', { name: 'Email or Phone' }),
-  ...
-} as const;
-```
-
-| Line | Meaning |
-|------|---------|
-| 4 | `loginLocators` | Object holding all login screen addresses |
-| 5-6 | `(page: Page) => page.getByRole(...)` | **Function** — needs browser page to find element |
-| 2 | `MESSAGES.welcomeBack` | Text from `config/messages.ts` — not hardcoded |
-| 16 | `as const` | TypeScript: these names won't change accidentally |
-
-**Why `(page) =>` function and not just store locator once?**
-
-Playwright locators must be tied to a **live browser page**. Each test gets a fresh page. So:
-
-```typescript
-L.emailInput(this.page)   // find email on THIS test's browser tab
-```
-
-**Connection table:**
-
-| Connects FROM | Connects TO | Why |
-|---------------|-------------|-----|
-| `login.locators.ts` | `config/messages.ts` | Button/heading text |
-| `LoginPage.ts` | `login.locators.ts` | Page uses locators to click/fill |
-| `login.locators.ts` | Website DOM | Finds real HTML elements |
-
-**OLD vs NEW when UI changes:**
-
-| Scenario | OLD | NEW |
-|----------|-----|-----|
-| "Sign in" → "Log in" | Edit LoginPage.ts | Edit `config/messages.ts` OR `login.locators.ts` only |
-| Email field label changes | Edit LoginPage.ts | Edit `login.locators.ts` only |
-| 10 tests use login | All still work — pages import updated locators | Same |
-
----
-
-### File: `locators/common/sidebar.locators.ts`
-
-Same pattern for sidebar links: Dashboard, All Projects, Admin, Settings, Sign out.
-
-Used by: `SidebarComponent.ts` — NOT directly by tests.
-
----
-
-## LAYER 5: Components — shared UI pieces
-
-### File: `components/BaseComponent.ts`
-
-```typescript
-export abstract class BaseComponent {
-  readonly page: Page;
-  constructor(page: Page) { this.page = page; }
-}
-```
-
-| Meaning |
-|---------|
-| **OLD:** Did not exist |
-| **NEW:** Same idea as BasePage but for UI pieces (sidebar, toast) |
-| Every component gets `this.page` |
-
----
-
-### File: `components/SidebarComponent.ts` — line by line
-
-| Line | Code | Meaning |
-|------|------|---------|
-| 2 | `import { sidebarLocators as L }` | Component uses locators (same rule as pages) |
-| 6 | `extends BaseComponent` | Gets `this.page` |
-| 7-9 | `verifyVisible()` | Check sidebar exists on screen |
-| 11-15 | `goToDashboard()` | Click link → wait for URL to change |
-| 35-39 | `signOut()` | Click Sign out → wait for `/login` |
-
-**Connection table:**
-
-| Connects FROM | Connects TO | Why |
-|---------------|-------------|-----|
-| `BasePage.ts` | `SidebarComponent` | Creates sidebar for every page |
-| `SidebarComponent` | `sidebar.locators.ts` | Finds sidebar links |
-| `DashboardPage` | `this.sidebar.verifyVisible()` | Dashboard uses component |
-| `auth.actions.ts` | `SidebarComponent.signOut()` | Logout action uses component |
-
-**OLD vs NEW — sidebar on dashboard:**
-
-| OLD | NEW |
-|-----|-----|
-| Locator for sidebar inside DashboardPage | `this.sidebar.verifyVisible()` |
-| Copy same code in ProjectsPage, SettingsPage | All pages inherit from BasePage → same sidebar |
-| 5 pages = 5 copies | 5 pages = 0 copies (1 component) |
-
-**Page vs Component — remember:**
-
-| | Page | Component |
-|---|------|-----------|
-| Represents | Full screen (Login, Dashboard) | Part of screen (Sidebar, Toast) |
-| Example | `LoginPage.login()` | `sidebar.goToProjects()` |
-| On how many screens? | One | Many |
-
----
-
-## LAYER 6: Actions — multi-step shortcuts
-
-### File: `actions/auth.actions.ts`
-
-```typescript
-export async function loginAs(page: Page, user: TestUser): Promise<LoginPage> {
-  logStep(`Logging in as ${user.role}: ${user.email}`);
-  const loginPage = new LoginPage(page);
-  await loginPage.navigate();
-  await loginPage.login(user.email, user.password);
-  return loginPage;
-}
-```
-
-| Line | OLD vs NEW |
-|------|------------|
-| 7-13 | **OLD:** Same 3 lines written in every test that needs login<br>**NEW:** One function `loginAs(page, user)` |
-| 4 | Uses `TestUser` type from `types/` |
-| 15-18 | `logout()` uses SidebarComponent |
-
-**Who uses actions?**
-
-| User of `loginAs` | When |
-|-------------------|------|
-| `fixtures/auth.fixture.ts` | Saving session in setup |
-| Future tests | `await loginAs(page, adminUser)` instead of 3 lines |
-| NOT used in `login.spec.ts` | That test tests login step-by-step on purpose |
-
-**Page method vs Action — when to use which:**
-
-| Use Page method | Use Action |
-|---------------|------------|
-| `loginPage.enterEmail()` — testing login form details | `loginAs()` — just need to BE logged in |
-| One step | Many steps combined |
-| Login test (tests login itself) | Dashboard test (login is setup, not what you're testing) |
-
----
-
-## LAYER 7: Config — shared constants
-
-### `config/routes.ts`
-
-```typescript
-export const ROUTES = {
-  login: '/login',
-  dashboard: '/dashboard',
-  ...
-};
-```
-
-**OLD:** All in `utils/constants.ts` together.  
-**NEW:** Routes alone. Change URL in one place.
-
-### `config/timeouts.ts`
-
-```typescript
-export const TIMEOUTS = { short: 5000, medium: 10000, long: 30000 };
-```
-
-**OLD:** `30_000` magic number in LoginPage.  
-**NEW:** `TIMEOUTS.long` — readable name.
-
-### `config/messages.ts`
-
-UI text: "Welcome back", "Sign in", "Dashboard", etc.
-
-**OLD:** In `utils/constants.ts` as `MESSAGES`.  
-**NEW:** Own file. Locators import from here.
-
-### `config/environment.ts`
-
-```typescript
-export const environment = {
-  baseUrl: getEnv('BASE_URL', 'https://taskflow-prod.netlify.app'),
-  loginEmail: getEnv('LOGIN_EMAIL'),
-  loginPassword: getEnv('LOGIN_PASSWORD'),
-};
-```
-
-| Line | Chain |
-|------|-------|
-| `getEnv('LOGIN_EMAIL')` | Reads `.env` file |
-| Used by | `load-test-data.ts` → builds `testUsers.validUser` |
-
-**Connection table:**
-
-| Config file | Used by |
-|-------------|---------|
-| `routes.ts` | All `pages/*.ts` |
-| `timeouts.ts` | `LoginPage.ts` |
-| `messages.ts` | All `locators/*.ts` |
-| `environment.ts` | `load-test-data.ts`, `playwright.config.ts` |
-
----
-
-## LAYER 8: Utils — small tools
-
-### `utils/env.ts`
-
-```typescript
-getEnv('LOGIN_EMAIL')        // Must exist or throw error
-getEnvOptional('HEADED')     // OK if missing
-```
-
-**OLD vs NEW:** Same file, unchanged role.
-
-### `utils/logger.ts`
-
-```typescript
-logStep('Entering password')  // → [2026-07-09T...] Entering password
-```
-
-**OLD:** In `utils/helper.ts` with screenshot.  
-**NEW:** Split — logger alone.
-
-### `utils/screenshot.ts`
-
-Saves PNG to `test-results/screenshots/` when test fails.
-
-**OLD:** Same function in `helper.ts`.  
-**NEW:** Own file.
-
-**Who uses utils:**
-
-| File | Used by |
-|------|---------|
-| `env.ts` | `config/environment.ts` |
-| `logger.ts` | tests, pages, components, actions |
-| `screenshot.ts` | tests (on catch) |
-
----
-
-## LAYER 9: Types — data shape rules
-
-### `types/test-user.types.ts`
-
-```typescript
-export interface TestUser {
-  role: UserRole;
-  email: string;
-  password: string;
-}
-```
-
-**OLD:** No types file — objects without rules.  
-**NEW:** TypeScript checks data shape.
-
-**Who uses types:**
-
-| Type | Used by |
-|------|---------|
-| `TestUser` | `load-test-data.ts`, `auth.actions.ts`, `users.json` |
-| `ProjectSeed` | `projects.json`, `ProjectBuilder` |
-| `TaskSeed` | `TaskBuilder` (future) |
-
-**Analogy:** Types = form that says: Name required, Email required. JSON and code must match form.
-
----
-
-## LAYER 10: Test data — JSON + loader + builders
-
-### Chain from `.env` to test:
-
-```
-.env file
-  LOGIN_EMAIL=Braincell@...
-  LOGIN_PASSWORD=Braincell@999
-       ↓
-utils/env.ts  (reads process.env)
-       ↓
-config/environment.ts  (environment.loginEmail)
-       ↓
-fixtures/test-data/load-test-data.ts
-       ↓
-fixtures/test-data/users.data.ts  (re-exports)
-       ↓
-tests/auth/login.spec.ts  (testUsers.validUser.email)
-```
-
-### `load-test-data.ts` line by line:
-
-| Line | Meaning |
-|------|---------|
-| 6-9 | `loadJson()` — read file from `json/users.json` |
-| 19-20 | Load users.json and projects.json at startup |
-| 22-29 | `testUsers.validUser` = email/password from `.env` (secret)<br>`testUsers.invalidUser` = from JSON (fake, safe) |
-| 28 | `satisfies TestUser` | Must match type rules |
-| 36 | `sampleProject` from JSON |
-
-### `json/users.json`
-
-```json
-{ "invalidUser": { "email": "invalid@test.com", "password": "WrongPassword@123" } }
-```
-
-**OLD:** `invalidUser` hardcoded in `testData.ts`.  
-**NEW:** In JSON file — easy to edit without touching code.
-
-**Why password NOT in JSON?**
-
-| Data | Where | Why |
-|------|-------|-----|
-| Real password | `.env` | Secret — never commit to git |
-| Fake invalid user | `json/users.json` | Safe — can commit to git |
-
-### Builders (`fixtures/test-data/builders/project.builder.ts`)
-
-```typescript
-new ProjectBuilder().withName('My Project').build()
-// → { name: 'My Project' }
-
-new ProjectBuilder().build()
-// → { name: 'E2E Project 1739123456' }  ← unique every time
-```
-
-**OLD:** Did not exist.  
-**NEW:** For when test creates project and name must be unique.
-
-| JSON | Builder |
-|------|---------|
-| Same data every run | Different data every run |
-| Invalid user credentials | Project name with timestamp |
-| Read from file | Built in code |
-
----
-
-# COMPLETE FLOW — Login test, every file touched
-
-```
-YOU: npm run test:login
- │
- ├─ playwright.config.ts          Load .env, set browser, find tests/
- │
- ├─ fixtures/pages.fixture.ts     Create loginPage, dashboardPage
- │
- ├─ tests/auth/login.spec.ts      YOUR TEST STARTS
- │       │
- │       ├─ testUsers.validUser   ← load-test-data.ts ← .env + users.json
- │       │
- │       ├─ loginPage.navigate()
- │       │       ├─ utils/logger.ts           logStep()
- │       │       ├─ BasePage.goto()           open browser URL
- │       │       ├─ config/routes.ts          '/login'
- │       │       └─ locators/login.locators   check heading
- │       │
- │       ├─ loginPage.login(email, password)
- │       │       ├─ locators → emailInput, passwordInput, signInButton
- │       │       ├─ config/timeouts.ts        wait 30s for dashboard
- │       │       └─ Real TaskFlow website     types, clicks, redirects
- │       │
- │       └─ dashboardPage.verifySuccessfulLogin()
- │               ├─ locators/dashboard         URL check
- │               └─ components/SidebarComponent.verifyVisible()
- │                       └─ locators/sidebar.locators
- │
- └─ PASS → report saved
-```
-
----
-
-# Master connection table — entire framework
-
-| Folder | Called BY | Calls / USES | OLD had this? |
-|--------|-----------|--------------|---------------|
-| `tests/` | You (npm run) | fixtures, test-data, utils | Yes (1 file) |
-| `fixtures/` | tests | pages, actions, test-data | **No** |
-| `pages/` | fixtures, actions | locators, config, components, utils | Yes (2 files) |
-| `components/` | pages, actions | locators, utils | **No** |
-| `locators/` | pages, components | config/messages | **No** (was inside pages) |
-| `actions/` | fixtures, future tests | pages, components, types, utils | **No** |
-| `config/` | pages, locators, test-data | utils/env | Yes (mixed in constants) |
-| `utils/` | everyone | nothing | Yes (helper.ts) |
-| `types/` | test-data, actions | nothing | **No** |
-| `test-data/json/` | load-test-data | types | **No** (was in testData.ts) |
-| `builders/` | future tests | types | **No** |
-
----
-
-# Two ways to run tests (important)
-
-## Way 1: Fresh login (what you run now)
-
-```
-npm run test:login
-→ chromium project
-→ tests/auth/login.spec.ts
-→ Full login flow every time
-→ Tests THE login feature itself
-```
-
-## Way 2: Saved login (for future dashboard/project tests)
-
-```
-npm run test:setup          ← Step 1: login once, save .auth/user.json
-npm run test (authenticated spec)  ← Step 2: open browser already logged in
-→ Skips login screen
-→ Tests dashboard/projects (not login)
-```
-
-**OLD:** Only Way 1 existed.  
-**NEW:** Both ways — choose based on what you're testing.
-
----
-
-# What YOU need to remember (minimum)
-
-1. **Test file** = short story. Import `{ test, loginPage }` from fixtures.
-2. **Fixture** = Playwright prepares `loginPage` for you. No `new LoginPage(page)`.
-3. **Page** = what to do on one screen (`login()`, `navigate()`).
-4. **Locator** = where buttons are (addresses only).
-5. **Component** = shared UI (sidebar on every page).
-6. **Action** = shortcut for many steps (`loginAs`).
-7. **Config** = URLs, timeouts, text — one place.
-8. **JSON + .env** = test data. Secrets in `.env` only.
-
-**When UI changes:** edit `locators/`  
-**When flow changes:** edit `pages/`  
-**When new test:** edit `tests/` only  
-**When new shared menu:** edit `components/`
-
-That is the entire framework — old was flat, new is layered, but the **test you write looks simpler**, not harder.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+We will implement those modules in the next phase using this framework.
